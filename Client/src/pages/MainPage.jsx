@@ -20,14 +20,14 @@ const MENU_ITEMS = ["Works.", "About.", "Contact."];
 const CONTACT_ITEMS = [
   { label: "IG", href: "https://www.instagram.com/elixir_recordsofficial/" },
   { label: "YT", href: "https://www.youtube.com/@Elixirecords" },
-  { label: "contact@", mailto: "arierdene0@gmail.com" },
+  { label: "Mail@", mailto: "arierdene0@gmail.com" },
 ];
 const INITIAL_DELAY = 800;
 const STAGGER = 300;
 const FLIP_DURATION = 750;
 const CHAR_DURATION = 0.5;
 const CHAR_STAGGER = 0.02;
-// A long label at the flat per-char stagger drags: "contact@" is
+// A long label at the flat per-char stagger drags: "Mail@" is
 // 21 chars, so it spends nearly twice as long revealing as "IG" does. Cap the
 // total spread instead, so every item lands on roughly the same beat and only
 // the short ones keep the full CHAR_STAGGER.
@@ -121,6 +121,7 @@ export default function VokuNav({ ready = false }) {
   const [contactVisible, setContactVisible] = useState(false);
   const [contactCount, setContactCount] = useState(0);
   const [worksOnScreen, setWorksOnScreen] = useState(false);
+  const [aboutOnScreen, setAboutOnScreen] = useState(false);
   const navRef = useRef(null);
   const rectsRef = useRef({});
   const exitTween = useRef(null);
@@ -377,10 +378,15 @@ export default function VokuNav({ ready = false }) {
         firstRevealDelay={SCRIPT_REVEAL_DELAY}
       />
       <WorksPanel
-        open={activePanel === "Works."}
+        // Switching panels is a hand-off, not a crossfade: the next one opens
+        // only once the last has fully faded, so the two never overlap.
+        open={activePanel === "Works." && !aboutOnScreen}
         onVisibleChange={setWorksOnScreen}
       />
-      <AboutPanel open={activePanel === "About."} />
+      <AboutPanel
+        open={activePanel === "About." && !worksOnScreen}
+        onVisibleChange={setAboutOnScreen}
+      />
     </>
   );
 }

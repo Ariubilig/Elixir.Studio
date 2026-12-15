@@ -25,6 +25,7 @@ export default function Preloader({
   finalHoldMs = 800,
   revealDuration = 0.7,
   exitDuration = 0.25,
+  assetsReady = true,
 }: {
   onFinish: () => void;
   exiting?: boolean;
@@ -35,6 +36,8 @@ export default function Preloader({
   finalHoldMs?: number;
   revealDuration?: number;
   exitDuration?: number;
+  /** The last phrase holds until this is true, so the site opens fully loaded. */
+  assetsReady?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [shouldShow, setShouldShow] = useState(true);
@@ -63,6 +66,8 @@ export default function Preloader({
     // The opening phrase is the one people actually have to read, so its hold
     // starts only once it has finished rising — the later cuts stay quick.
     if (isFirst && !firstRevealed) return;
+    // Hand over only once every image is decoded and the orb's code is in.
+    if (isLast && !assetsReady) return;
     const timer = setTimeout(
       () => {
         if (isLast) {
@@ -82,6 +87,7 @@ export default function Preloader({
     firstRevealed,
     phraseExiting,
     shouldShow,
+    assetsReady,
     onFinish,
     holdMs,
     firstHoldMs,

@@ -1,0 +1,82 @@
+.works-orb {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  z-index: 30; /* under the name label (55) and the nav (60) */
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+
+/* Over a tile: it can be clicked to bring it to the centre. */
+.works-orb.is-hovering {
+  cursor: pointer;
+}
+
+/* After .is-hovering, so a drag that starts on a tile still shows grabbing. */
+.works-orb:active {
+  cursor: grabbing;
+}
+
+.works-orb canvas {
+  display: block;
+}
+
+/* Fades the orb's edges into the page background (--bg, #fffdfc). */
+.works-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 253, 252, 0) 35%,
+    rgba(255, 253, 252, 0.6) 65%,
+    rgba(255, 253, 252, 1) 90%
+  );
+  pointer-events: none;
+}
+
+/* Name of the hovered work, pinned bottom-left. */
+.works-orb__label {
+  position: fixed;
+  left: 40px;
+  bottom: 40px;
+  z-index: 55; /* over the orb and its vignette, under the nav */
+  overflow: hidden; /* masks the name as it rises in */
+  font-family: "Archivo", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.works-orb__label.is-shown {
+  opacity: 1;
+}
+
+/* Keyed on the title, so each new name rises in from below its mask. */
+.works-orb__label span {
+  display: block;
+  animation: works-orb-label-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes works-orb-label-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .works-orb__label {
+    left: 20px;
+    bottom: 20px;
+    font-size: 14px;
+  }
+}

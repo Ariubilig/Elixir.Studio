@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import useIsMobile from "../../../hooks/useIsMobile";
+import { SCRIPT_SRC } from "../../../data/media";
 import "./Script.css";
 
-// Same fade as the works panel's own items, so the two swap cleanly instead of
-// reading as two separate animations happening at once.
+// Quick out, so it is gone before the Works orb fades up over it.
 const FADE_OUT = { opacity: 0, duration: 0.15, ease: "power2.in" };
 const FADE_IN = { opacity: 1, duration: 0.4, ease: "power3.out" };
 // The first appearance is a slower one: it lands after the nav has arrived,
@@ -53,7 +53,7 @@ export default function Script({
       ref={scriptRef}
       className="script"
       // The mobile export carries its own gaussian blur; the desktop one is crisp.
-      src={isMobile ? "/script-mobile.svg" : "/script.svg"}
+      src={isMobile ? SCRIPT_SRC.mobile : SCRIPT_SRC.desktop}
       decoding="async"
       alt=""
       aria-hidden="true"

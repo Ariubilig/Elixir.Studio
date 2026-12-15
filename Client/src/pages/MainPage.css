@@ -59,6 +59,7 @@
 
 .voku-nav-wrapper {
   position: relative; /* anchor for the mobile contact row */
+  z-index: 60; /* over the Works orb, which fills the screen */
   display: flex;
   flex-direction: column;
   align-items: center;

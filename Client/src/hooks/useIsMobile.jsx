@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const MOBILE_BREAKPOINT = 480;
+export const MOBILE_BREAKPOINT = 480;
 
 export default function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
