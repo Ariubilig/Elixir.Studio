@@ -60,6 +60,10 @@
 .voku-nav-wrapper {
   position: relative; /* anchor for the mobile contact row */
   z-index: 60; /* over the Works orb, which fills the screen */
+  /* It's navigation, not copy: a long-press shouldn't select it. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -108,7 +112,12 @@
 
   .voku-nav-wrapper--mobile {
     position: fixed;
+    /* svh, not %: scrolling the about column slides the address bar away,
+       which resizes the viewport, and a % top was only recomputed once the
+       bar settled — the nav slid with the page, then snapped back to centre.
+       svh never changes, so the nav just rides along and never jumps. */
     top: 50%;
+    top: 50svh;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 60;

@@ -25,6 +25,12 @@ body,
   height: 100%;
 }
 
+/* No blue/grey flash when tapping on phones: every tappable thing here has
+   its own underline or cursor feedback, so the browser's box only adds noise. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
