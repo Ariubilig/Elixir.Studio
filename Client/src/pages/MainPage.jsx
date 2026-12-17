@@ -18,8 +18,8 @@ import useIsMobile from "../hooks/useIsMobile";
 
 const MENU_ITEMS = ["Works.", "About.", "Contact."];
 const CONTACT_ITEMS = [
-  { label: "IG", href: "https://www.instagram.com/elixir_recordsofficial/" },
-  { label: "YT", href: "https://www.youtube.com/@Elixirecords" },
+  { label: "Instagram", href: "https://www.instagram.com/elixir_recordsofficial/" },
+  { label: "Youtube", href: "https://www.youtube.com/@Elixirecords" },
   { label: "Mail@", mailto: "arierdene0@gmail.com" },
 ];
 const INITIAL_DELAY = 800;

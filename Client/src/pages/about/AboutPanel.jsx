@@ -7,20 +7,22 @@ import "./AboutPanel.css";
 
 // Blank lines below are real empty lines in the rendered copy — the block is
 // `white-space: pre-wrap`, so the gap is one line-height, never a margin.
-const INTRO = `A creative studio with no limits.
-Founded in 2024 by crazy friends with a spark in their eyes and no intention of playing it safe. We experiment, we create, we break things, and we turn whatever comes out into music.
+const INTRO = `Built by friends. Driven by curiosity.
 
-Based in Ulaanbaatar, Mongolia — creating meaningful digital experiences and music that reach far beyond where we started.`;
+We're an independent creative studio based in Ulaanbaatar, Mongolia. Founded in 2024 by a group of friends with big ideas and little interest in playing it safe.
 
-const TEAM = `A creative studio with no limits.
-Founded in 2024 by crazy friends with a spark in their eyes and no intention of playing it safe. We experiment, we create, we break things, and we turn whatever comes out into music.
+We experiment, create, break things, and bring unexpected ideas to life. From music to digital experiences, we're here to make things that mean something — and have fun along the way.`;
 
-М. Амар
-Э.  Ариунбилиг
-Д. Буянравжих
-Б. Итгэлбаяр
-А. Тэмүүгэн
-А. Шинэсанаа`;
+const TEAM = `The best ideas happen together.
+
+We believe great things come from collaboration, curiosity, and the freedom to try something different. No strict rules, no fixed formula. Just friends making things we believe in.
+
+M. Amar
+E. Ariunbilig
+D. Buyanravjikh
+B. Itgelbayar
+A. Temuugen
+A. Shinesanaa`;
 
 // Photo, copy, photo, copy — the order the stagger reveals them in.
 const BLOCKS = [
